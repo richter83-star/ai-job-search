@@ -32,6 +32,7 @@ v1 preps for a **specific application**. Generic no-target practice is out of sc
    - `.claude/skills/job-application-assistant/01-candidate-profile.md`
    - `.claude/skills/job-application-assistant/02-behavioral-profile.md`
    - `.claude/skills/job-application-assistant/04-job-evaluation.md`
+   - `.claude/skills/job-application-assistant/10-achievement-bank.md` (absent until `/mine` has been run; skip silently if missing)
 
 ---
 
@@ -65,6 +66,7 @@ Derive from four sources, in priority order:
 Match the ready-made STAR examples in `07-interview-prep.md` to the likely questions using their "Use for" tags. Then:
 - For likely questions **no existing STAR example covers**, draft a new STAR answer grounded strictly in facts from `01-candidate-profile.md` - profile facts arranged into S/T/A/R, not embellished. Include these drafts in the prep pack; offer to append them to `07-interview-prep.md` only if the user explicitly approves.
 - If `/setup` left incomplete STAR stubs relevant to this role, surface them: the user should fill in the details before the interview.
+- **Draw on `10-achievement-bank.md` for STAR material.** Each entry's `raw` field is a verbatim fragment of what the candidate actually said, which makes it the truthful basis for a spoken answer: build the Situation, Task, Action and Result around what `raw` and `metrics` actually support, and do not embellish past them. An entry banked without a metric is delivered without one out loud. In a live interview the candidate has to stand behind every number personally, so a figure invented here fails at the worst possible moment.
 
 ### 3. Consistency brief
 A short list of the specific claims the submitted CV and cover letter make (achievements, numbers, skills emphasized) that the interviewer is most likely to probe. The rule stated plainly: **no claim in the room that isn't on the paper, and every claim on the paper must be defensible in depth.**

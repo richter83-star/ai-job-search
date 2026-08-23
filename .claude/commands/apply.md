@@ -67,6 +67,7 @@ Read only the reference files you do not yet have:
 - `.claude/skills/job-application-assistant/03-writing-style.md`
 - `.claude/skills/job-application-assistant/05-cv-templates.md`
 - `.claude/skills/job-application-assistant/06-cover-letter-templates.md`
+- `.claude/skills/job-application-assistant/10-achievement-bank.md` (absent until `/mine` has been run; skip silently if missing)
 
 **Resolve the active template (do this once, reuse everywhere below):** if `05-cv-templates.md` or `06-cover-letter-templates.md` opens with an `ACTIVE-TEMPLATE` managed block (inserted by `/add-template`), read its declared **source extension** and **compile command** — these override the stock `.tex`/lualatex (CV) and `.tex`/xelatex (cover letter) defaults for the rest of this workflow. Call these `<CV_EXT>`/`<CV_COMPILE>` and `<COVER_EXT>`/`<COVER_COMPILE>`; where no block is present, they default to `.tex`, the stock lualatex command, and the stock xelatex command respectively. Every `.tex` reference below is really `<CV_EXT>` or `<COVER_EXT>` — stock behavior is unchanged, this only matters when a custom template is active.
 
@@ -86,6 +87,7 @@ Also read the most recent existing CV and cover letter files for concrete struct
 ### CV (`cv/main_<company>_<role><CV_EXT>`)
 - In the **CV language from the profile** (the `CV language:` line in CLAUDE.md's Identity section). When the profile does not set one, default to **English**. Never switch language per posting - the CV language is a profile-level choice, so all CVs stay consistent and reusable
 - Follow the moderncv/banking format from `05-cv-templates.md`
+- **Bullet source precedence.** Before drafting experience bullets, consult `10-achievement-bank.md`. Where an entry is relevant to the posting, prefer it over the generic bullets in `01-candidate-profile.md`. Rank strictly: entries carrying metrics (tier 1-2) outrank tier 3-5 entries, which outrank profile bullets. **Carry the metric verbatim.** It was banked exactly as the candidate said it, so restating, rounding, or unit-converting it destroys the provenance the bank exists to protect. **Never merge two entries into one bullet**, however neatly they combine: each entry is a separate piece of evidence with its own `raw` attribution, and a merged bullet can no longer be traced back to either.
 - Tailor the profile statement and experience bullets to the specific role
 - Reframe skills and achievements to match job requirements
 - Keep to 2 pages
